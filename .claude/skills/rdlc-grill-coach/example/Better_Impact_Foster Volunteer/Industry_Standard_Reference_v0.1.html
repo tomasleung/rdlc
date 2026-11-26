@@ -16,6 +16,8 @@
     --ink:#1f2a33; --paper:#ffffff; --line:#dde3e7;
   }
   *{box-sizing:border-box;}
+  a{color:var(--blue); text-decoration:underline;}
+  a:hover{color:var(--teal);}
   body{margin:0; font-family:"Segoe UI",Calibri,Arial,sans-serif; color:var(--ink); background:var(--paper); line-height:1.55; font-size:15.5px;}
   .wrap{max-width:960px; margin:0 auto; padding:0 28px 80px;}
   .cover{background:linear-gradient(160deg,var(--navy) 0%,#0f2635 100%); color:#fff; padding:56px 48px 40px; margin-bottom:44px;}
@@ -85,7 +87,7 @@
 
 <h2><span class="num">01</span>Shelter Animals Count — animal-side only, no volunteer metric</h2>
 <div class="src-card">
-  <div class="src-head"><h3>Shelter Animals Count (SAC) — Animal Welfare Glossary: Calculations</h3><div class="cite">shelteranimalscount.org/animal-welfare-glossary/calculations</div></div>
+  <div class="src-head"><h3>Shelter Animals Count (SAC) — Animal Welfare Glossary: Calculations</h3><div class="cite"><a href="https://www.shelteranimalscount.org/glossary" target="_blank" rel="noopener">shelteranimalscount.org/glossary</a></div></div>
   <div class="src-body">
     <p>SAC is the closest thing to a national standards body for shelter statistics. It defines foster population counts (animals in foster care on the first and last day of the month) and explicitly <strong>excludes</strong> foster/trial placements from its Adoption definition. It does not define any volunteer-side retention, tenure, or utilization metric.</p>
     <div class="connect"><b>What this confirms</b>Our instinct to keep the animal-side measure (Foster Utilization Rate's ShelterBuddy-anchored cut) and the volunteer-side measure (Member Tenure, Engaged Core Fosters) conceptually separate is consistent with how the sector's own standards body treats them — as different categories of thing, not one blended metric.</div>
@@ -152,6 +154,15 @@
   <li><strong>No external benchmark % exists to target or compare against</strong> — any Fixed Target set for Engaged Core Rate % or Foster Utilization Rate will be BC SPCA's own call, grounded in its own baseline, not an industry number. Flag this to the Data Owner before any threshold gets set.</li>
   <li><strong>The "<25% of caregivers take multiple placements" finding</strong> (from the separate COVID emergency-fostering study referenced in the research turn before this document) is the closest thing to a sector data point for our Foster Utilization Rate's likely real-world range — useful context, not a target.</li>
 </ul>
+
+<h2><span class="num">05</span>References</h2>
+<table class="ref-table">
+  <tr><th>#</th><th>Source</th><th>Citation</th><th>Role in this document</th></tr>
+  <tr><td>1</td><td>Shelter Animals Count &mdash; Animal Welfare Glossary: Calculations</td><td><a href="https://www.shelteranimalscount.org/glossary" target="_blank" rel="noopener">shelteranimalscount.org/glossary</a></td><td>Section 01 &mdash; confirms foster population counting convention and that no volunteer-side metric is defined by this standards body</td></tr>
+  <tr><td>2</td><td>Emergency Fostering of Dogs During COVID-19, <em>Frontiers in Veterinary Science</em>, 2022</td><td><a href="https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2022.862590/full" target="_blank" rel="noopener">frontiersin.org/&hellip;/fvets.2022.862590</a><br>&middot; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9093711/" target="_blank" rel="noopener">PMC9093711</a></td><td>Section 02 &mdash; source of the Foster Utilization Ratio (FUR) formula and the &lt;25% multiple-placement finding referenced in Section 04</td></tr>
+  <tr><td>3</td><td>Maddie's Fund &mdash; Understanding Turnover of Foster Caregivers: Exploring the Reasons and Potential Solutions</td><td><a href="https://www.maddiesfund.org/assets/grants/final-foster-turnover-report.pdf" target="_blank" rel="noopener">maddiesfund.org/&hellip;/final-foster-turnover-report.pdf</a></td><td>Section 03 &mdash; caregiver-type taxonomy, turnover reasons, retention buffers</td></tr>
+  <tr><td>4</td><td>Best Friends Animal Society</td><td><a href="https://www.bestfriends.org" target="_blank" rel="noopener">bestfriends.org</a> &mdash; general search, no specific published foster-volunteer metric page found</td><td>Consulted per the headline finding (Section 01 callout); contributes to "no established formula exists" conclusion, not a cited formula itself</td></tr>
+</table>
 
 <footer>Discovery/reference material, not a BRD. Sources are research/survey reports with their own stated samples and limitations — cited, not independently re-verified.</footer>
 

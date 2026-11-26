@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why a data team and a governed method matter more than which platform is purchased — the argument that opens this business-case portfolio, grounded in evidence from both Live Capacity and Foster Volunteer Engagement.">
+<title>Software Is Infrastructure, Not a Data Strategy</title>
+<style>
+  :root {
+    --navy: #18364a; --blue: #176b87; --teal: #2f7f78; --green: #3f7652;
+    --amber: #a56616; --red: #9b3d35; --ink: #24323b; --muted: #5d6c75;
+    --line: #d8e0e4; --soft: #f3f7f8; --blue-soft: #eaf4f7; --green-soft: #edf6ef;
+    --amber-soft: #fff6e8; --red-soft: #fbeeed; --grey-soft: #f5f6f7; --white: #ffffff;
+    --page-width: 960px;
+  }
+  * { box-sizing: border-box; }
+  html { background: #dfe5e8; }
+  body { margin: 0; color: var(--ink); background: var(--white); font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.47; }
+  a { color: var(--blue); text-decoration: none; border-bottom: 1px solid #9fc4d1; }
+  .page { max-width: var(--page-width); margin: 0 auto; padding: 18mm 17mm 20mm; background: var(--white); }
+  .eyebrow { color: var(--blue); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: 9pt; }
+  h1, h2, h3, h4 { font-family: Georgia, "Times New Roman", serif; color: var(--navy); page-break-after: avoid; }
+  h1 { font-size: 25pt; line-height: 1.1; margin: 8mm 0 3mm; }
+  h2 { font-size: 16.5pt; margin: 11mm 0 4mm; padding-top: 2mm; border-top: 2px solid var(--navy); }
+  h3 { font-size: 12.5pt; margin: 6mm 0 2.5mm; }
+  p { margin: 0 0 3mm; }
+  ul, ol { margin: 2mm 0 4mm 6mm; padding-left: 5mm; }
+  li { margin: 1.1mm 0; }
+  .cover { min-height: 200mm; display: flex; flex-direction: column; }
+  .cover-main { margin-top: 22mm; }
+  .cover-rule { width: 55mm; height: 4px; background: var(--teal); margin: 7mm 0; }
+  .subtitle { color: var(--muted); font-size: 12.5pt; max-width: 720px; }
+  .status { display: inline-block; margin-top: 6mm; padding: 2mm 4mm; border-radius: 99px; background: var(--green-soft); color: #275236; font-weight: 700; }
+  .cover-meta { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; border-top: 1px solid var(--line); padding-top: 6mm; }
+  .label { color: var(--muted); font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  .value { font-weight: 650; color: var(--navy); }
+  .callout { margin: 4mm 0; padding: 4mm 5mm; border-left: 4px solid var(--blue); background: var(--blue-soft); border-radius: 0 8px 8px 0; break-inside: avoid; }
+  .callout.approved { border-color: var(--green); background: var(--green-soft); }
+  .callout.warning { border-color: var(--amber); background: var(--amber-soft); }
+  .callout.note { border-color: #7b8990; background: var(--grey-soft); }
+  .callout strong:first-child { color: var(--navy); }
+  .quote-box { margin: 4mm 0 5mm; padding: 4mm 5mm; border: 1px dashed #9fb0b8; border-radius: 8px; background: var(--soft); font-style: italic; color: var(--ink); }
+  .quote-box .attrib { display: block; margin-top: 2mm; font-style: normal; font-size: 9pt; color: var(--muted); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 3mm 0 5mm; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; break-inside: auto; font-size: 9.5pt; }
+  thead { display: table-header-group; }
+  tr { break-inside: avoid; }
+  th, td { padding: 2.6mm 3mm; vertical-align: top; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  th:last-child, td:last-child { border-right: 0; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: var(--navy); color: var(--white); text-align: left; font-size: 8.7pt; letter-spacing: .02em; }
+  .tag { display: inline-block; padding: .8mm 2.2mm; border-radius: 99px; background: var(--soft); border: 1px solid var(--line); font-size: 8pt; font-weight: 700; margin: .5mm 0; white-space: nowrap; }
+  .tag.built { background: var(--green-soft); border-color: var(--green); color: #275236; }
+  .tag.target { background: var(--amber-soft); border-color: var(--amber); color: #7b4a0c; }
+  .tag.deferred { background: var(--grey-soft); border-color: var(--line); color: var(--muted); }
+  .tag.required { background: var(--red-soft); border-color: var(--red); color: #6f2922; }
+  .stat-row { display: flex; gap: 4mm; margin: 4mm 0 5mm; flex-wrap: wrap; }
+  .stat { flex: 1 1 0; min-width: 38mm; border: 1px solid var(--line); border-radius: 8px; padding: 3.5mm; text-align: center; }
+  .stat .n { font-size: 20pt; font-weight: 800; color: var(--navy); font-family: Georgia, serif; }
+  .stat .l { font-size: 8.3pt; color: var(--muted); margin-top: 1mm; }
+  .toc a { border: 0; }
+  .toc ol { columns: 2; column-gap: 10mm; }
+  .footer-note { margin-top: 10mm; padding-top: 3mm; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--muted); }
+  .contrast { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin: 4mm 0 5mm; }
+  .contrast .box { border-radius: 8px; padding: 4mm 4.5mm; font-size: 9.3pt; }
+  .contrast .box.not { background: var(--red-soft); border: 1px solid var(--red); }
+  .contrast .box.yes { background: var(--green-soft); border: 1px solid var(--green); }
+  .contrast .box h4 { margin: 0 0 2mm; font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; }
+  .contrast .box.not h4 { color: #6f2922; }
+  .contrast .box.yes h4 { color: #275236; }
+  @page { size: Letter; margin: 15mm 14mm 17mm; }
+  @media print {
+    html, body { background: var(--white); }
+    .page { max-width: none; padding: 0; }
+    .cover { page-break-after: always; }
+    a { color: inherit; border-bottom: 0; }
+  }
+  @media (max-width: 720px) {
+    .page { padding: 8mm; }
+    .cover-meta { grid-template-columns: 1fr; }
+    .toc ol { columns: 1; }
+    .contrast { grid-template-columns: 1fr; }
+    .stat-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <section class="cover">
+    <div class="eyebrow">BC SPCA &middot; Business Case &middot; Portfolio Opening Argument</div>
+    <div class="cover-main">
+      <h1>Software Is Infrastructure. It Is Not a Data Strategy.</h1>
+      <div class="cover-rule"></div>
+      <p class="subtitle">Why a data team, and a governed method for turning data into trustworthy insight, matter more than which platform gets purchased — and why "buy Fabric / Snowflake / Qlik" is not, by itself, a plan.</p>
+      <span class="status">Draft for review &middot; Version 0.1</span>
+    </div>
+    <div class="callout note">
+      <strong>What this document is for</strong><br>
+      This page opens the portfolio, not one product. It makes the argument that sits underneath both companion business cases in this folder and in <code>BusinessCase/Foster/</code> — read it first, then either worked example (<code>Business_Case_Live_Capacity_v0.1.html</code>, <code>Business_Case_RDLC_OS_Engine_v0.2.html</code>) as the proof that the argument holds in practice, not just in theory.
+    </div>
+    <div class="cover-meta">
+      <div><div class="label">Author</div><div class="value">Data &amp; Analytics, on behalf of Tomas Leung</div></div>
+      <div><div class="label">Created</div><div class="value">2026-11-23</div></div>
+      <div><div class="label">Audience</div><div class="value">CIO / executive sponsors deciding platform strategy</div></div>
+      <div><div class="label">Companion documents</div><div class="value">Business_Case_Live_Capacity_v0.1.html (same folder); Business_Case_RDLC_OS_Engine_v0.2.html (Foster folder)</div></div>
+      <div><div class="label">Evidence base</div><div class="value">Real requests and findings from both companion products — no invented examples</div></div>
+      <div><div class="label">Classification</div><div class="value">Internal — BC SPCA</div></div>
+    </div>
+  </section>
+
+  <section class="toc">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#myth">The platform myth: what Fabric, Snowflake, and Qlik actually sell you</a></li>
+      <li><a href="#twokinds">Two kinds of knowledge, routinely treated as one</a></li>
+      <li><a href="#proof">Proof, not abstraction: three gaps no platform closes</a></li>
+      <li><a href="#job">What a platform's job actually is — and isn't</a></li>
+      <li><a href="#bridge">The missing layer: what a data team actually builds</a></li>
+      <li><a href="#selfserve">Self-serve data, not raw data self-served</a></li>
+      <li><a href="#why">Why this matters across this portfolio</a></li>
+    </ol>
+  </section>
+
+  <section id="myth">
+    <h2>1. The platform myth: what Fabric, Snowflake, and Qlik actually sell you</h2>
+    <p>Every major analytics platform markets the same promise: connect your data, and your business teams can self-serve their own insights. That promise is real, but partial. A platform gives an organization somewhere to put data, the compute to query it fast, and a way to render it on a screen. It does not arrive knowing what "active," "in care," or "available" means in your organization, does not know which of two disagreeing source systems is right, and does not know what population a rate should be measured against. Buying the platform answers <em>where</em> and <em>how fast</em>. It never answers <em>what does this number actually mean, and can we trust it</em>.</p>
+    <p>Treating the purchase as the solution is not a minor oversight — it is the single most common root cause of a dashboard that looks finished and is wrong.</p>
+  </section>
+
+  <section id="twokinds">
+    <h2>2. Two kinds of knowledge, routinely treated as one</h2>
+    <p>A plan that hands analysis to business/operations teams because "they understand the operational context" is half right. Operational knowledge and analytical/data-product capability are not the same skill, and a platform license doesn't convert one into the other.</p>
+    <div class="contrast">
+      <div class="box yes"><h4>Operational knowledge</h4>Knowing what "active foster," "in care," or "available space" means on the floor — correct, valuable, and something only the business side genuinely has.</div>
+      <div class="box not"><h4>Analytical / data-product capability</h4>Knowing which field that word actually reads from, whether a record is double-counted, what population a rate is measured against, and who owns the definition when two systems disagree. Rarely present by default, and never supplied by a software license.</div>
+    </div>
+    <p>A plan that assumes the first implies the second isn't a people problem or a tooling problem — it's a conflation, and it's exactly the gap this document exists to name plainly.</p>
+  </section>
+
+  <section id="proof">
+    <h2>3. Proof, not abstraction: three gaps no platform closes</h2>
+    <p>Each of these is a real finding from this portfolio's own two products, not a hypothetical.</p>
+    <div class="quote-box">
+      "Retention = # of fosters that stay (i.e. remain active) with BC SPCA &gt;1 yr<br>Attrition = # fosters lost (i.e. # archived) every year/quarter/etc"
+      <span class="attrib">— Maggie Stewart, Teams message, on behalf of Lindsay (Foster Volunteer Member Support)</span>
+    </div>
+    <p>Correct, specific domain knowledge. Also not yet usable: which field "active" reads from, whether a volunteer who leaves and returns counts once or twice, and what population the rate is measured against were all still open. Fabric or Power BI would have charted a number immediately — just not reliably the right one.</p>
+    <div class="quote-box">"The data was there, but it meant something different at every centre. A dashboard on top of this data would have shown confident numbers that were wrong."<span class="attrib">— Live Capacity product team, reviewing ShelterBuddy's location data before building anything</span></div>
+    <p>No platform purchase standardizes a room-naming convention across 31 independently-operating centres, or decides what "on hold" means when the source system has no field for it. A person did that — before any dashboard was built on top of it.</p>
+    <p><strong>Third gap, the one with no governed answer yet in this portfolio:</strong> ShelterBuddy and Better Impact both hold a fact about the same real-world event — a volunteer caring for an animal — with no shared join key, no shared status model, and no shared history. A platform can host both tables side by side. It cannot decide how their two truths reconcile.</p>
+  </section>
+
+  <section id="job">
+    <h2>4. What a platform's job actually is — and isn't</h2>
+    <table>
+      <thead><tr><th>A platform (Fabric / Snowflake / Qlik) handles</th><th>A platform does not handle</th></tr></thead>
+      <tbody>
+        <tr><td>Storage, compute, access security, rendering</td><td>Deciding what a field means, or which of two systems is authoritative</td></tr>
+        <tr><td>Connecting to source systems</td><td>Resolving a missing or inconsistent join key between them</td></tr>
+        <tr><td>Scaling a query across millions of rows</td><td>Deciding the population a rate should be measured against</td></tr>
+        <tr><td>Letting anyone with a license build a report</td><td>Catching the assumption nobody validated before the report shipped</td></tr>
+      </tbody>
+    </table>
+    <p>None of the right-hand column is a software feature waiting to be purchased at a higher tier. All of it is judgment, made by people, before the first visual gets built.</p>
+  </section>
+
+  <section id="bridge">
+    <h2>5. The missing layer: what a data team actually builds</h2>
+    <p>The data team's role is not to gatekeep data, and not to do the business's analysis for them. It is the bridge: working with the Data Owner to turn raw, source-system data into a correct, governed business data model — a confirmed definition, a validated grain and population, a resolved join, a named owner. The report or dashboard is what gets built <em>on top of</em> that model. Skipping the bridge doesn't make the organization faster; it just moves the interpretation risk onto whoever builds the report fastest, with no record of what they assumed.</p>
+  </section>
+
+  <section id="selfserve">
+    <h2>6. Self-serve data, not raw data self-served</h2>
+    <div class="contrast">
+      <div class="box not"><h4>Raw data, self-served</h4>Business teams are given platform access to source-adjacent tables and told to self-serve. Every team interprets the ambiguous fields differently. The organization ends up with several "correct" numbers for the same question, each self-consistent and none agreeing with the others.</div>
+      <div class="box yes"><h4>Self-serve data</h4>Business teams explore and answer their own questions against a model the data team already confirmed with the Data Owner — definitions settled, grain validated, joins resolved. Self-service becomes safe because the hard decisions were already made once, not re-made differently by every report author.</div>
+    </div>
+    <p>This is the actual promise platform vendors are selling, and it only holds when the model underneath it is governed. A platform purchase without that layer doesn't deliver fewer data problems — it delivers the same unresolved definitions, now reproduced independently by every team with a license.</p>
+  </section>
+
+  <section id="why">
+    <h2>7. Why this matters across this portfolio</h2>
+    <p>Both companion business cases in this portfolio are the same argument made concrete, in two different real products:</p>
+    <ul>
+      <li><strong>Live Capacity</strong> — a dashboard request blocked on exactly this gap (inconsistent room/kennel naming across centres) until the team built the standardization layer first. See <code>Business_Case_Live_Capacity_v0.1.html</code>.</li>
+      <li><strong>Foster Volunteer Engagement</strong> — a two-line KPI request that required settling five open questions about definition, population, and join logic before any chart could be trusted. See <code>Business_Case_RDLC_OS_Engine_v0.2.html</code> in the Foster folder.</li>
+    </ul>
+    <div class="callout approved">
+      <strong>The platform decides how fast you can query once the model is right. It has no opinion on whether the model is right.</strong><br>
+      That opinion — and the method for reaching it the same way every time, with AI accelerating the draft and a named human confirming every decision — is what a data team is actually for. It is not something any platform vendor sells, because it isn't software.
+    </div>
+  </section>
+
+  <div class="footer-note">
+    Business Case &middot; Portfolio Opening Argument &middot; Version 0.1 &middot; 2026-11-23.<br>
+    Companion documents: <code>Business_Case_Live_Capacity_v0.1.html</code> (same folder), <code>BusinessCase/Foster/Business_Case_RDLC_OS_Engine_v0.2.html</code>. Evidence drawn from both products' own real requests and findings — no invented examples.
+  </div>
+
+</main>
+</body>
+</html>
