@@ -79,6 +79,15 @@ This project's validated error: ≈ ±0.9%. A forecast without this step is an o
 
 > **Second gap this project's research filled:** Historical Ratio Forecasting (and the Trend/Advanced tiers above it) is one legitimate choice for a single time series, but it says nothing about *diagnosing why* a number moved, or about seasonal baselines more rigorous than a flat 5-year average (e.g. surgically excluding a known anomalous year, per the UK ONS excess-mortality precedent in `diagnostic-method-tiering.md`). Forecasting projects a number forward; diagnosis explains a number that already happened — this skill needs both, and only had the former until this file's sibling was added.
 
+### Scenario / What-If Analysis — tiered, not open-ended
+
+Named twice elsewhere in this skill's reference material (the Analytics Maturity Model in `governance-ai-and-review-board.md`, the pre-consolidation Enterprise Playbook) but never given rules until now. A scenario is still a **forecast variant** — it projects a number forward under a stated assumption — not a separate, looser category. Scope it with the same Must/Prefer/Avoid discipline as every other method in this skill:
+
+- **Must tier:** Named-assumption bands built on an already-confirmed forecast method — e.g. Historical Ratio Forecasting ± its own backtested error, or 2–3 explicitly-labeled cases (Base / Upside / Downside), each anchored to one human-stated, numbered assumption (e.g. "retention rate holds at X%," "retention rate improves to Y%"). Every band must trace to an assumption the business/decision owner confirmed — exactly like a forecast's own Assumptions field, never invented here.
+- **Prefer tier:** A small number of discrete, named scenarios (2–4), each independently backtested the same way a point forecast is (see Forecast validation above) — not a continuous surface and not a large generated set.
+- **Avoid tier, self-service:** Monte Carlo simulation, or any method (including "multi-variable, multi-severity synthetic future generation") that produces scenarios faster than a human can state and confirm the assumption behind each one. Name as a specialist-escalation item instead, the same discipline `diagnostic-method-tiering.md` already applies to CUSUM/PELT/Bayesian changepoint.
+- **Boundary, restated:** never synthetic data generation (`rdlc-mock-data-generator`'s job, and only from a confirmed Table Definitions document), never a visual or simulation rendering (`rdlc-mock-report-design`'s job), and never an AI-selected "most likely" future — the business/decision owner states which assumption each band represents.
+
 ## Executive Insight Development
 
 Every page needs a conclusion, in this structure: **Observation** (what happened?) → **Interpretation** (why?) → **Impact** (why does it matter?) → **Action** (what should users do?).
